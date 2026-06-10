@@ -1,0 +1,44 @@
+{
+  "name": "three breaths - guided breathing exercise",
+  "short_name": "three breaths",
+  "description": "take three slow, calming breaths with visual and audio guidance. box, pranayama, and coherent breathing. free, accessible, works offline. wcag 2.2 aa. zero dependencies.",
+  "start_url": "/",
+  "id": "/",
+  "display": "standalone",
+  "background_color": "#F0E6D3",
+  "theme_color": "#F0E6D3",
+  "orientation": "any",
+  "scope": "/",
+  "categories": ["health", "fitness", "lifestyle", "medical"],
+  "lang": "en",
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icons/og-image-compressed.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "label": "three breaths app showing the breathing circle and pattern selection"
+    }
+  ]
+}
