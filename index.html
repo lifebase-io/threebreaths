@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<!--
+  three breaths
+  threebreaths.app | 2.0 | june 2026
+  breathe@dignityfiduciary.com
+
+  what this is
+  a breathing app. one button, three breaths. no accounts, no tracking,
+  no monetization. the smallest thing that actually helps someone.
+
+  philosophy
+  "accessibility is the architecture, not a feature."
+  every structural decision was shaped by wcag 2.2 aa. guidance comes
+  through visual, audio, haptic, and screen reader channels so everyone
+  gets the same core experience regardless of ability.
+
+  constraints (all self-imposed)
+  zero dependencies on the client. no npm, no framework, no build step,
+  no cdn, no third-party scripts, no tracking. audio is synthesized at
+  runtime via the web audio api; there are no audio files. haptics via
+  the vibration api, feature-detected, hidden where unsupported. aria
+  live regions with a double requestanimationframe for reliable announces.
+  network-first service worker; full offline after first visit.
+
+  patterns
+  box (4:4:4:4), pranayama (4:7:8), coherent (5:5:5:5). every beat is
+  one second. three slow breaths, then done.
+
+  license
+  mit. the source lives at https://github.com/lifebase-io/threebreaths
+  free to use, free to learn from, free to adapt.
+
+  see: humans.txt, colophon.md, LICENSE
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>three breaths - free guided breathing exercise for calm</title>
+<meta name="description" content="take three slow, calming breaths with visual and audio guidance. choose box, pranayama, or coherent breathing. free, no signup, works offline."><meta name="author" content="three breaths">
+<meta name="creator" content="Lucas">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://threebreaths.app/">
+<link rel="author" href="https://threebreaths.app/humans.txt">
+
+<meta name="theme-color" content="#F0E6D3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1714" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://threebreaths.app/">
+<meta property="og:title" content="three breaths - free guided breathing exercise">
+<meta property="og:description" content="take three slow, calming breaths. choose box, pranayama, or coherent breathing. free, instant, works offline.">
+<meta property="og:image" content="https://threebreaths.app/icons/og-image-compressed.jpg">
+<meta property="og:image:width" content="1155">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="three breaths - a simple breathing exercise app with a warm parchment interface">
+<meta property="og:site_name" content="three breaths">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="three breaths - free guided breathing exercise">
+<meta name="twitter:description" content="take three slow, calming breaths. choose box, pranayama, or coherent breathing. free, instant, works offline.">
+<meta name="twitter:image" content="https://threebreaths.app/icons/og-image-compressed.jpg">
+<meta name="twitter:image:alt" content="three breaths - a simple breathing exercise app with a warm parchment interface">
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="three breaths">
+<meta name="application-name" content="three breaths">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "three breaths",
+  "url": "https://threebreaths.app",
+  "description": "a free, accessible guided breathing exercise. visual, audio, haptic, and screen reader guidance so everyone can use it. three breathing patterns: box, pranayama (4:7:8), and coherent breathing. no accounts, no tracking, works offline.",
+  "applicationCategory": "HealthApplication",
+  "applicationSubCategory": "Breathing Exercise",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript. Works offline via service worker.",
+  "softwareVersion": "2.0.10",
+  "datePublished": "2026-03-30",
+  "dateModified": "2026-06-10",
+  "license": "https://opensource.org/license/mit/",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "isFamilyFriendly": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  },
+  "accessibility": [
+    "WCAG 2.2 Level AA",
+    "Keyboard navigable",
+    "Screen reader compatible (VoiceOver, NVDA, TalkBack)",
+    "Supports prefers-reduced-motion",
+    "Supports prefers-color-scheme (light and dark)",
+    "Supports forced-colors (Windows High Contrast)",
+    "Touch targets minimum 44x44px",
+    "No flashing content (WCAG 2.3.1)"
+  ],
+  "featureList": [
+    "Box breathing (4:4:4:4)",
+    "Pranayama breathing (4:7:8)",
+    "Coherent breathing (5:5:5:5)",
+    "Visual circle animation with reduced-motion fallback",
+    "Audio guidance via Web Audio API (synthesized tones)",
+    "Haptic guidance via Vibration API (feature-detected)",
+    "Screen reader guidance via ARIA live regions (always on)",
+    "Progressive Web App, installable, offline-capable",
+    "Dark mode support",
+    "Windows High Contrast support"
+  ],
+  "screenshot": "https://threebreaths.app/icons/og-image-compressed.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Lucas",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Dignity Fiduciary",
+      "email": "breathe@dignityfiduciary.com"
+    }
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "three breaths",
+    "url": "https://threebreaths.app",
+    "email": "breathe@dignityfiduciary.com"
+  },
+  "potentialAction": {
+    "@type": "UseAction",
+    "target": "https://threebreaths.app",
+    "name": "Begin breathing exercise"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "what is box breathing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "box breathing is a technique where you breathe in for 4 seconds, hold for 4, breathe out for 4, and hold for 4. it is used by navy seals and athletes to reduce stress and improve focus."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "what is 4-7-8 breathing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "4-7-8 breathing is a calming pattern: inhale for 4 seconds, hold for 7, and exhale for 8. the long hold and extended exhale activate the parasympathetic nervous system to promote calm and sleep. in three breaths it is the pranayama pattern."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "what is pranayama breathing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "pranayama is a yogic breathing practice. in three breaths it uses a 4-7-8 rhythm: inhale for 4, hold for 7, exhale for 8. the long hold and exhale quiet the mind and ease the body toward rest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "what is coherent breathing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "coherent breathing uses equal-length phases, typically 5 seconds each, to optimize heart rate variability. the symmetric rhythm helps the autonomic nervous system find balance between activation and rest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "how many breaths do i need to feel calmer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "research shows that as few as three slow, deep breaths can activate the parasympathetic nervous system and reduce stress hormones. three breaths guides you through exactly three breaths for quick relief."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "is this app accessible for people who are blind or visually impaired?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "yes. three breaths was built accessibility-first with WCAG 2.2 AA conformance. screen reader users receive ARIA live region announcements for every phase. it has been tested with VoiceOver, NVDA, and TalkBack. audio guidance provides cues that work independently of the visual interface."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "does this app work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "yes. three breaths is a progressive web app. a service worker caches the app on your device after your first visit, so it works without an internet connection. you can also install it to your home screen on iphone and android."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "is there a mobile app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "native apps for the app store and google play are coming soon. in the meantime the web app installs to your home screen and works offline."
+      }
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "three breaths",
+  "codeRepository": "https://github.com/lifebase-io/threebreaths",
+  "license": "https://opensource.org/license/mit/",
+  "programmingLanguage": ["HTML5", "CSS3", "JavaScript (ES5 strict mode)"],
+  "runtimePlatform": "Web Browser",
+  "description": "zero-dependency, accessibility-first breathing exercise. vanilla html/css/js, no frameworks, no build step. web audio api for synthesized tones, vibration api for haptics (feature-detected), aria live regions for screen reader support, and a service worker for offline use. wcag 2.2 aa conformant.",
+  "targetProduct": {
+    "@type": "WebApplication",
+    "name": "three breaths",
+    "url": "https://threebreaths.app"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="#begin-btn" class="skip-link">skip to breathing exercise</a>
+<main>
+<h1>three breaths</h1>
+
+<div role="radiogroup" aria-label="breathing pattern" class="patterns">
+<button type="button" role="radio" aria-checked="false" tabindex="-1" class="pattern-btn" data-pattern="box"><span class="pattern-name">box</span><span class="pattern-timing">4:4:4:4</span></button>
+<button type="button" role="radio" aria-checked="true" tabindex="0" class="pattern-btn" data-pattern="pranayama"><span class="pattern-name">pranayama</span><span class="pattern-timing">4:7:8</span></button>
+<button type="button" role="radio" aria-checked="false" tabindex="-1" class="pattern-btn" data-pattern="coherent"><span class="pattern-name">coherent</span><span class="pattern-timing">5:5:5:5</span></button>
+</div>
+
+<div class="breathing-area" role="region" aria-label="breathing exercise">
+<div id="circle" class="circle" aria-hidden="true">
+<div class="circle-content">
+<span id="phase-text" class="phase-text"></span>
+<span id="countdown" class="countdown" aria-hidden="true"></span>
+</div>
+</div>
+<p id="breath-counter" class="breath-counter" aria-live="polite"></p>
+<p id="completion-msg" class="completion-msg" aria-hidden="true">you took three breaths.</p>
+</div>
+
+<button type="button" id="begin-btn" class="begin-btn" aria-label="begin breathing exercise">begin</button>
+
+<div class="guide" id="guide" role="group" aria-label="guidance">
+<button id="toggle-audio" class="icon-btn" type="button" aria-pressed="true" aria-label="audio on. press to mute.">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<g class="on-glyph">
+<path d="M4 9 H7.5 L12 5 V19 L7.5 15 H4 Z" fill="currentColor"/>
+<path d="M15 8.5 a4.2 4.2 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M17 6.5 a7 7 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M19 4.8 a9.6 9.6 0 0 1 0 14.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+</g>
+<g class="off-glyph">
+<path d="M4 9 H7.5 L12 5 V19 L7.5 15 H4 Z" fill="currentColor"/>
+<line x1="15.5" y1="9" x2="21" y2="15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="21" y1="9" x2="15.5" y2="15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+</g>
+</svg>
+</button>
+<button id="toggle-haptic" class="icon-btn" type="button" aria-pressed="true" aria-label="haptics on. press to turn off." style="display:none;">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<g class="on-glyph">
+<rect x="8.5" y="4" width="7" height="16" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<line x1="5" y1="9.5" x2="5" y2="14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="19" y1="9.5" x2="19" y2="14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</g>
+<g class="off-glyph">
+<rect x="8.5" y="4" width="7" height="16" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<line x1="4.5" y1="20" x2="19.5" y2="4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+</g>
+</svg>
+</button>
+</div>
+
+<div id="sr-phase" aria-live="assertive" aria-atomic="true" class="sr-only"></div>
+<div id="sr-status" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+<footer class="contact">
+<button type="button" id="faq-open" class="faq-link">faq</button><span class="footer-sep" aria-hidden="true"> &middot; </span><button type="button" id="donate-open" class="faq-link">donate</button><span class="footer-sep" aria-hidden="true"> &middot; </span><button type="button" id="privacy-open" class="faq-link">privacy</button><span class="footer-sep" aria-hidden="true"> &middot; </span><a href="https://github.com/lifebase-io/threebreaths" target="_blank" rel="noopener" aria-label="view the source code on github, opens in a new tab">source</a><span class="footer-sep" aria-hidden="true"> &middot; </span><a href="mailto:breathe@dignityfiduciary.com?subject=i%20love%20your%20app%20three%20breaths&amp;body=tell%20me%20more!" aria-label="contact by email">contact</a>
+<p id="visit-counter" class="visit-counter"></p>
+</footer>
+
+<div class="stores" id="stores" role="group" aria-label="get the app">
+<!-- the download source button was retired in 2.0.10. the source now
+     lives in the open at github.com/lifebase-io/threebreaths, linked
+     from the footer, with mit license metadata in the head. -->
+<a class="store-btn" aria-disabled="true" aria-label="app store, coming soon">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 v11 M7 11 l5 5 5-5 M5 20 h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span class="store-text"><span class="store-small">coming soon</span><span class="store-big">app store</span></span>
+</a>
+<a class="store-btn" aria-disabled="true" aria-label="google play, coming soon">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 v11 M7 11 l5 5 5-5 M5 20 h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span class="store-text"><span class="store-small">coming soon</span><span class="store-big">google play</span></span>
+</a>
+</div>
+<!-- brand line: the quiet signature at the very bottom, linking home. -->
+<p class="brand-line"><a href="https://threebreaths.app">threebreaths</a></p>
+</main>
+
+<div id="faq-overlay" class="faq-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="frequently asked questions">
+<div class="faq-panel">
+<div class="faq-header"><h2>faq</h2><button type="button" id="faq-close" class="faq-close" aria-label="close">&times;</button></div>
+<div class="faq-body">
+<section class="faq-section">
+<h3>why this exists</h3>
+<p>three breaths is the smallest possible thing that actually helps someone. one button, three breaths, no accounts, no tracking. a moment of calm should be free, instant, and available to everyone regardless of ability.</p>
+<p>every design decision was shaped by accessibility standards (wcag 2.2 aa). visual, audio, and screen reader guidance run together so the same core experience reaches you whether you are sighted, blind, deaf, or motor impaired.</p>
+</section>
+<section class="faq-section">
+<h3>the breathing patterns</h3>
+<details class="faq-item"><summary>box (4:4:4:4)</summary><p>breathe in for 4, hold for 4, breathe out for 4, hold for 4. used by navy seals and athletes to reduce stress and sharpen focus. the equal phases create a steady rhythm that calms quickly.</p></details>
+<details class="faq-item"><summary>pranayama (4:7:8)</summary><p>a yogic breathing practice. breathe in for 4, hold for 7, breathe out for 8. the long hold and the extended exhale draw the body toward rest and quiet the mind. especially good for easing anxiety and settling into sleep.</p></details>
+<details class="faq-item"><summary>coherent (5:5:5:5)</summary><p>equal phases of about 5 seconds to optimize heart rate variability. the symmetric rhythm helps the autonomic nervous system find balance between activation and rest. sometimes called resonance breathing.</p></details>
+</section>
+<section class="faq-section">
+<h3>common questions</h3>
+<details class="faq-item"><summary>how many breaths do i need to feel calmer?</summary><p>research shows as few as three slow breaths can activate the parasympathetic nervous system and lower stress hormones. that is why this app does exactly three. enough to shift your state, short enough to actually do.</p></details>
+<details class="faq-item"><summary>is this accessible for screen reader users?</summary><p>yes. it was built accessibility first with wcag 2.2 aa conformance. screen reader users get a spoken announcement for every phase. tested with voiceover, nvda, and talkback.</p></details>
+<details class="faq-item"><summary>does it work offline?</summary><p>yes. after your first visit the whole app is cached on your device and works in airplane mode. you can install it to your home screen on iphone and android.</p></details>
+<details class="faq-item"><summary>is there an app for the app store or google play?</summary><p>native apps for the app store and google play are coming soon. until then, the web app works on any device and installs to your home screen, so you already have an app-like experience that runs offline.</p></details>
+</section>
+</div>
+</div>
+</div>
+
+<div id="donate-overlay" class="faq-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="donate">
+<div class="faq-panel">
+<div class="faq-header"><h2>donate</h2><button type="button" id="donate-close" class="faq-close" aria-label="close">&times;</button></div>
+<div class="faq-body">
+<section class="faq-section"><p>three breaths is free and will stay free. if it has helped you and you want to give something back, here are two organizations doing work worth supporting.</p></section>
+<section class="faq-section">
+<h3>where to give</h3>
+<details class="faq-item" open><summary>street symphony</summary><p>musicians performing in skid row, jails, and recovery centers across los angeles. music as a tool for dignity and connection.</p><p><a href="https://streetsymphony.kindful.com" target="_blank" rel="noopener noreferrer">streetsymphony.kindful.com<span class="sr-only"> (opens in new tab)</span></a></p></details>
+<details class="faq-item"><summary>the midnight mission</summary><p>one of the oldest human services organizations in los angeles. shelter, recovery, job training, and meals for people experiencing homelessness.</p><p><a href="https://www.midnightmission.org" target="_blank" rel="noopener noreferrer">midnightmission.org<span class="sr-only"> (opens in new tab)</span></a></p></details>
+</section>
+<section class="faq-section"><h3>or just say hi</h3><p>if you would rather connect than donate, send a note.</p><p><a href="mailto:outreach@dignityfiduciary.com?subject=three%20breaths">outreach@dignityfiduciary.com</a></p></section>
+</div>
+</div>
+</div>
+
+<div id="privacy-overlay" class="faq-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="privacy">
+<div class="faq-panel">
+<div class="faq-header"><h2>privacy</h2><button type="button" id="privacy-close" class="faq-close" aria-label="close">&times;</button></div>
+<div class="faq-body">
+<section class="faq-section"><p>three breaths collects nothing about you. no accounts, no cookies, no tracking pixels, no advertising, no analytics scripts, no third parties of any kind.</p></section>
+<section class="faq-section">
+<h3>the details</h3>
+<details class="faq-item"><summary>what stays on your device</summary><p>your preferences (chosen pattern, audio and haptic settings) are saved in your browser's local storage. they never leave your device and we cannot see them. clearing your browser data removes them.</p></details>
+<details class="faq-item"><summary>the visit counter</summary><p>when the app loads, it increments a single global visit count so the footer can show a number. alongside that count we record only a timestamp and the general browser, operating system, and device family (for example "safari, ios, mobile"). no ip address, no identifier, no location, and nothing that could connect a visit to a person is stored.</p></details>
+<details class="faq-item"><summary>third parties</summary><p>there are none. the app loads no external scripts, fonts, or resources. everything is served from threebreaths.app.</p></details>
+<details class="faq-item"><summary>native apps</summary><p>the ios and android apps, when released, will follow this same policy.</p></details>
+</section>
+<section class="faq-section"><h3>questions</h3><p>write to <a href="mailto:breathe@dignityfiduciary.com?subject=privacy">breathe@dignityfiduciary.com</a>.</p><p class="faq-updated">last updated june 10, 2026</p></section>
+</div>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

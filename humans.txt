@@ -1,0 +1,30 @@
+/* TEAM */
+
+Creator: Lucas
+Contact: breathe@dignityfiduciary.com
+Site: https://threebreaths.app
+Source: https://github.com/lifebase-io/threebreaths (MIT)
+
+/* STANDARDS */
+
+WCAG 2.2 Level AA (all color pairs verified, 0 failures)
+WAI-ARIA 1.2 (live regions, role="status", aria-pressed)
+Tested with VoiceOver (iOS/macOS), NVDA (Windows), TalkBack (Android)
+
+/* STACK */
+
+Vanilla HTML5 + CSS3 + JavaScript (ES5 strict mode)
+No frameworks. No npm. No build step. No CDN. No external fonts.
+Web Audio API for synthesized tones
+Vibration API for haptics (feature-detected, hidden where unsupported)
+ARIA live regions with double-requestAnimationFrame for reliable announces
+Service worker, network-first, full offline after first visit
+Around 14KB gzipped over the wire
+
+/* TOOLS */
+
+Replit: hosting, custom domain, auto-SSL
+
+/* THANKS */
+
+W3C Web Accessibility Initiative, for the standards that shaped every decision
